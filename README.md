@@ -1,0 +1,23 @@
+# QuickLocalization
+
+External Chinese localization loader, incremental pack updater, and untranslated mod auditor for **Pathfinder: Wrath of the Righteous** (UMM & Owlcat mods).
+
+> This repository serves as the lightweight release mirror for **ModFinder**. Source code, Chinese localization packs, and full documentation live in the main repository: [nixgnot/WOTR-CONTENTS-MODS-CN](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN).
+
+### Features
+- **External Localization Loading**: Loads regular `MultiLocaleString` and TTT `SimpleName`-mapped JSON packs without modifying original mods.
+- **Incremental Auto-Update**: Checks and downloads updated Chinese localization packs directly from `nixgnot/WOTR-CONTENTS-MODS-CN` with SHA256 diffing, atomic UTF-8 replacement, and mirror fallback.
+- **Untranslated Mod Detection & Feedback**: Scans installed UMM and Owlcat mods (disk & embedded resources), matches them against the repository, and provides a toggleable runtime English-text recorder to export Markdown summaries and ready-to-translate JSON templates.
+- **Safe Upgrades**: Release archives contain only `Info.json`, `QuickLocalization.dll`, and `config.json`, preserving your `Localization/`, `TTTLocalization/`, `Settings.xml`, and `Feedback/` directories on update.
+
+---
+
+# QuickLocalization（正义之怒外挂汉化工具）
+
+面向《开拓者：正义之怒》的外挂式 Mod 汉化加载、增量更新与未汉化检测工具。源码、汉化文本与完整文档见主仓库：[nixgnot/WOTR-CONTENTS-MODS-CN](https://github.com/nixgnot/WOTR-CONTENTS-MODS-CN)。
+
+### 主要功能
+- **外挂加载与热重载**：无需修改原 Mod，支持标准 `MultiLocaleString` 与 TTT `SimpleName` 动态重映射（O(N+M) 索引优化），支持切换语言及蓝图加载后自动覆盖。
+- **汉化包增量更新与本体自检**：支持基于 SHA256 哈希的精确差分更新、镜像故障转移、启动自动检查更新及可选启动静默自动更新。
+- **未汉化 Mod 检测与反馈导出**：结合静态扫描（含 DLL 嵌入资源）与运行时追踪识别已安装 Mod 的汉化状态；提供「记录未汉化文本（用于反馈）」开关，可一键复制 Markdown 反馈摘要或导出待翻译 JSON 模板。
+- **无损覆盖升级**：通过 ModFinder 或 UMM 覆盖升级时仅替换核心插件文件，不会覆盖本地 `Localization/`、`TTTLocalization/`、`Settings.xml` 与 `Feedback/` 目录。
